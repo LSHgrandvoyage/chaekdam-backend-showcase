@@ -1,0 +1,66 @@
+[
+  {
+    "file": "samples/conversation/UtteranceService.excerpt.java",
+    "source_file": "UtteranceService.java",
+    "pr": 63,
+    "commit": "ad87a6ea56dc4d48c75ae090e3644794c6ba76d6",
+    "kind": "source excerpt",
+    "sha256": "02949a2b7073ee548b21f35518dd4eebe8306d099447cd82dc0fb758c73fc4d7"
+  },
+  {
+    "file": "samples/conversation/UtteranceServiceTest.excerpt.java",
+    "source_file": "UtteranceServiceTest.java",
+    "pr": 63,
+    "commit": "ad87a6ea56dc4d48c75ae090e3644794c6ba76d6",
+    "kind": "source excerpt",
+    "sha256": "d9cfb60dc723a1cf84b1d6aa848bafe79d33f644fd051fc6ff79d0394fd6e23b"
+  },
+  {
+    "file": "samples/admin/AdminQueries.excerpt.java",
+    "source_file": "AdminQueries.java",
+    "pr": 487,
+    "commit": "fa22bfd1ad754c0127602476de306efccabbaa89",
+    "kind": "source excerpt",
+    "sha256": "705d1722178bc9f07b33e72b0597f550a0ad47159aa953676ec58a7d40b24183"
+  },
+  {
+    "file": "samples/memory/UserMemoryRepository.excerpt.java",
+    "source_file": "UserMemoryRepository.java",
+    "pr": 528,
+    "commit": "5a3830c6c759053d4a0f7d4d36d7f4213b948406",
+    "kind": "source excerpt",
+    "sha256": "f803ad547aa25b06659e092ed4f904bac9fd46513ca419d61c6dca6d52e1b3ce"
+  },
+  {
+    "file": "samples/memory/UserMemorySearch.excerpt.java",
+    "source_file": "UserMemorySearch.java",
+    "pr": 528,
+    "commit": "5a3830c6c759053d4a0f7d4d36d7f4213b948406",
+    "kind": "source excerpt",
+    "sha256": "b4ce9827da2eecbd96476d07e082c2a3a074fcc01adad5fa2e9890b61fcce5d8"
+  },
+  {
+    "file": "samples/memory/V52__user_memory_vectors_add_pgvector.sql",
+    "source_file": "V52.sql",
+    "pr": 528,
+    "commit": "5a3830c6c759053d4a0f7d4d36d7f4213b948406",
+    "kind": "original SQL",
+    "sha256": "ece2ae277af398415b0e49c02c76a4cd50a7104bac6b0acee5b8a995cd757693"
+  },
+  {
+    "file": "samples/memory/backfill.sql",
+    "source_file": "backfill.sql",
+    "pr": 528,
+    "commit": "5a3830c6c759053d4a0f7d4d36d7f4213b948406",
+    "kind": "original SQL",
+    "sha256": "d9ba8cf2612a77c41051cf23da47a4d04240009ec95d53399fe60c5a3d445127"
+  },
+  {
+    "file": "samples/memory/verify.sql",
+    "source_file": "verify.sql",
+    "pr": 528,
+    "commit": "5a3830c6c759053d4a0f7d4d36d7f4213b948406",
+    "kind": "original SQL",
+    "sha256": "d48d8f16b727915ad2daef45ff1ce0151bd7cbb7021172c101851cdacf2ae645"
+  }
+]
