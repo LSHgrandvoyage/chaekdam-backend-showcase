@@ -1,27 +1,16 @@
-// Readable source excerpt from PR #528, commit 5a3830c6c759053d4a0f7d4d36d7f4213b948406.
-// Surrounding types and application dependencies are intentionally omitted.
-// See docs/source-map.md for extraction scope.
+// 책담 핵심 코드 발췌. 출처: docs/source-map.md
 
   public record RankedMemory(UUID memoryId, UUID logicalId, double score) {}
 
-  /** backfill이 끝나지 않은 벡터가 검색 대상에 있다. 빈/부분 결과로 숨기지 않는다 */
+  // 이관되지 않은 벡터를 빈 검색 결과로 숨기지 않는다.
   public static final class VectorBackfillIncompleteException extends IllegalStateException {
     public VectorBackfillIncompleteException() {
       super("user_memory_vector_backfill_incomplete");
     }
   }
 
-  /**
-   * pgvector 정확 순위(#526, #524와 같은 SQL). 필터는 {@link #streamVectors}와 같다 — 사용자·모델·판본·activeOnly·출처 수를
-   * 순위 전에 SQL에서 거른다. logical마다 최고 구간 판본 하나, 점수는 float 내적 {@code -(a <#> q)}, 같은 점수는 memory UUID
-   * 문자열의 C 정렬이다.
-   *
-   * <p>질의 벡터 텍스트는 스칼라 부분질의(InitPlan) 안에서 캐스트한다 — generic plan에서도 실행당 한 번만 vector로 읽는다. 저장 벡터는 돌려주지
-   * 않는다(ID·점수만).
-   *
-   * <p>{@code embedding_pgv}가 NULL인 대상 행(backfill 미완)은 {@code DESC NULLS FIRST}로 맨 앞에 오며, 보이면
-   * {@link VectorBackfillIncompleteException}이다.
-   */
+  // 사용자와 모델 조건으로 필터링하고 logical ID별 최고 점수 판본을 고른다.
+  // 질의 벡터는 실행당 한 번 변환하고 ID와 점수만 반환한다.
   static final String PGVECTOR_RANK_SQL =
       "SELECT memory_id, logical_id, score FROM ("
           + " SELECT DISTINCT ON (m.logical_id) v.memory_id, m.logical_id,"
@@ -39,11 +28,7 @@
     return String.format(PGVECTOR_RANK_SQL, activeOnly ? " AND m.status = 'active'" : "");
   }
 
-  /**
-   * {@link #PGVECTOR_RANK_SQL}을 {@code timeout} 안에서 실행한다. <b>트랜잭션 안에서 불러야 한다</b> — 상한은 {@code SET
-   * LOCAL statement_timeout}이라 트랜잭션이 끝나면 풀 연결에 남지 않는다. 상한에 걸리면 {@link QueryTimeoutException}(원인
-   * {@link SQLTimeoutException})이다. 재시도하지 않는다.
-   */
+  // 트랜잭션 안에서 호출하며 쿼리 제한시간을 해당 트랜잭션에만 적용한다.
   public List<RankedMemory> rankByPgvector(
       long userId,
       float[] query,
@@ -86,10 +71,9 @@
     }
   }
 
-  /** PostgreSQL query_canceled — statement_timeout·취소 요청 */
+  // PostgreSQL의 쿼리 취소 상태 코드.
   private static final String QUERY_CANCELED = "57014";
 
-  /** pgvector 텍스트 표기. {@link Float#toString}은 같은 float로 되읽히는 최단 표기라 값이 바뀌지 않는다 */
   static String vectorLiteral(float[] values) {
     StringBuilder builder = new StringBuilder(values.length * 12).append('[');
     for (int i = 0; i < values.length; i++) {

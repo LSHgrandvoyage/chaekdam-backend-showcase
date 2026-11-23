@@ -1,12 +1,11 @@
--- Synthetic fixture written for this public repository. No service data.
+-- 공개 샘플 검증용 합성 데이터.
+
 CREATE TABLE user_memory_vectors (
     memory_id uuid NOT NULL,
     segment_index integer NOT NULL,
     embedding real[] NOT NULL,
     PRIMARY KEY (memory_id, segment_index)
 );
-
--- This row predates V52 and must remain missing until explicit backfill.
 INSERT INTO user_memory_vectors VALUES (
     '00000000-0000-0000-0000-000000000001', 0,
     ARRAY[1::real] || array_fill(0::real, ARRAY[383])
@@ -46,8 +45,6 @@ DO $$ BEGIN
         RAISE EXCEPTION 'Backfill changed fixture cardinality';
     END IF;
 END $$;
-
--- Updating only the derived column cannot override the authoritative array.
 UPDATE user_memory_vectors
 SET embedding_pgv = (ARRAY[0::real,1::real] || array_fill(0::real, ARRAY[382]))::vector(384)
 WHERE memory_id = '00000000-0000-0000-0000-000000000001';

@@ -1,6 +1,6 @@
 # 출처와 발췌 범위
 
-모든 Java 발췌는 본인 GitHub 계정 `LSHgrandvoyage`의 책담 PR을 기준으로 했습니다. 공개 파일은 아래 고정 커밋의 코드 구간을 그대로 옮겼으며 상단에 발췌 안내를 추가했습니다. 도메인 DTO, Repository 인터페이스, 설정과 앱 실행 환경은 포함하지 않았습니다.
+모든 Java 발췌는 본인 GitHub 계정 `LSHgrandvoyage`의 책담 PR을 기준으로 했습니다. 공개 파일은 아래 고정 커밋에서 발췌했습니다. 조건 분기와 SQL 실행문은 유지하고 주석과 열 설명은 짧은 문장으로 정리했습니다. 도메인 DTO, Repository 인터페이스, 설정과 앱 실행 환경은 포함하지 않았습니다.
 
 | PR / 병합일(한국) | 고정 커밋 | 원본 경로 및 구간 |
 | --- | --- | --- |
@@ -9,7 +9,7 @@
 | #487 / 2026.11.16 | `fa22bfd1ad754c0127602476de306efccabbaa89` | `services/user-service/src/main/java/com/chaekdam/userservice/admin/AdminQueries.java`: PAGE_SIZE, users, ID/LIKE 보조 함수 |
 | #528 / 2026.11.20 | `5a3830c6c759053d4a0f7d4d36d7f4213b948406` | `services/user-service/src/main/java/com/chaekdam/userservice/conversation/memory/UserMemoryRepository.java`: RankedMemory, SQL, rankByPgvector, vectorLiteral |
 | #528 / 2026.11.20 | 동일 | `services/user-service/src/main/java/com/chaekdam/userservice/conversation/memory/UserMemorySearch.java`: rank 분기, rankInDatabase와 Java 경로 |
-| #528 / 2026.11.20 | 동일 | `services/user-service/src/main/resources/db/migration/V52__user_memory_vectors_add_pgvector.sql` 및 `infra/sql/user-memory-pgvector-{backfill,verify}.sql`: 원본 전체 |
+| #528 / 2026.11.20 | 동일 | `services/user-service/src/main/resources/db/migration/V52__user_memory_vectors_add_pgvector.sql` 및 `infra/sql/user-memory-pgvector-{backfill,verify}.sql`: 실행문 전체, 주석 정리 |
 
 [파일별 SHA-256](source-manifest.json)은 공개 발췌본의 해시입니다. 설명 문서와 `tests/`의 합성 fixture 및 실행 스크립트는 공개를 위해 새로 작성했습니다. 새 SQL 검증은 trigger와 backfill의 불변조건을 검사하며, 원본 Java 테스트 실행이나 성능 벤치마크 재실행을 대신하지 않습니다.
 

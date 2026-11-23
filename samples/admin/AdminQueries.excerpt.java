@@ -1,21 +1,8 @@
-// Readable source excerpt from PR #487, commit fa22bfd1ad754c0127602476de306efccabbaa89.
-// Surrounding types and application dependencies are intentionally omitted.
-// See docs/source-map.md for extraction scope.
+// 책담 핵심 코드 발췌. 출처: docs/source-map.md
 
-  /** 한 쪽의 크기. 화면의 쪽 번호가 이 값으로 계산된다 */
   public static final int PAGE_SIZE = 30;
 
-  /**
-   * 사용자 목록의 한 쪽 (#399).
-   *
-   * <p><b>먼저 자르고 그다음에 센다.</b> 안쪽 조회가 조건·정렬·{@code LIMIT}으로 사용자 30명을 고르고, 바깥이 그 30명에 대해서만
-   * 책·발화·문장·사진을 센다. {@code LIMIT}이 걸린 안쪽 조회는 바깥과 합쳐지지 않으므로 집계가 전체 인원만큼 도는 일이 없다.
-   *
-   * <p>정렬은 가입 시각 내림차순이고 <b>id가 보조 기준</b>이다 — 같은 시각에 가입한 사람이 쪽 경계에서 겹치거나 빠지지 않는다.
-   *
-   * @param keyword 닉네임·이메일의 일부 또는 사용자 ID 전체(앞의 {@code #}은 뗀다). 비었으면 조건 없음
-   * @param admin {@code true}=운영자만 · {@code false}=일반만 · {@code null}=전체
-   */
+  // 페이지에 포함된 사용자만 집계하며, 같은 가입 시각은 ID로 정렬한다.
   public AdminUserPage users(int page, String keyword, Boolean admin) {
     StringBuilder where = new StringBuilder(" WHERE TRUE");
     List<Object> args = new ArrayList<>();
@@ -82,7 +69,7 @@
     return new AdminUserPage(items, page, PAGE_SIZE, total == null ? 0 : total);
   }
 
-  /** 검색어가 사용자 ID로 읽히면 그 값. {@code #12}도 12로 읽는다 */
+  // 숫자 앞의 #을 허용한다.
   private static Long idOf(String keyword) {
     String digits = keyword.startsWith("#") ? keyword.substring(1) : keyword;
     if (digits.isEmpty() || digits.length() > 18 || !digits.chars().allMatch(Character::isDigit)) {
@@ -91,7 +78,7 @@
     return Long.valueOf(digits);
   }
 
-  /** 검색어의 {@code %}·{@code _}·{@code \}를 글자 그대로 찾게 한다 — 쿼리의 {@code ESCAPE '\'}와 짝이다 */
+  // LIKE 와일드카드를 입력 문자로 검색한다.
   private static String escapeLikeWildcards(String raw) {
     return raw.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
   }

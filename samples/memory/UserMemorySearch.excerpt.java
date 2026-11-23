@@ -1,6 +1,4 @@
-// Readable source excerpt from PR #528, commit 5a3830c6c759053d4a0f7d4d36d7f4213b948406.
-// Surrounding types and application dependencies are intentionally omitted.
-// See docs/source-map.md for extraction scope.
+// 책담 핵심 코드 발췌. 출처: docs/source-map.md
 
   List<Hit> rank(
       long userId, float[] query, String model, String version, boolean activeOnly, long deadline) {
@@ -10,7 +8,7 @@
     return rank(userId, query, model, version, activeOnly);
   }
 
-  /** pgvector 정확 순위(#526). 대상 행에 backfill 누락이 있거나 SQL이 실패·상한 초과면 예외다 — Java 순위로 다시 하지 않는다 */
+  // DB 검색 실패 시 Java 검색을 자동 재시도하지 않는다.
   private List<Hit> rankInDatabase(
       long userId, float[] query, String model, String version, boolean activeOnly, long deadline) {
     List<UserMemoryRepository.RankedMemory> ranked =
@@ -25,7 +23,7 @@
     return hits;
   }
 
-  /** Java 순위(종전 경로, 복귀용). REAL[]를 커서로 흘려 읽어 double로 내적한다 */
+  // 설정을 되돌렸을 때 사용하는 기존 REAL[] 검색 경로.
   List<Hit> rank(long userId, float[] query, String model, String version, boolean activeOnly) {
     Map<UUID, Hit> best = new HashMap<>();
     readTx.executeWithoutResult(
