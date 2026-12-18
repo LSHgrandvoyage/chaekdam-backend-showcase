@@ -79,6 +79,7 @@ BEGIN
     END IF;
 END $$;
 
+-- 원문 변경을 주입하는 테스트다. 앱의 메시지 수정 기능은 없다.
 UPDATE utterances SET content = '요즘은 에세이를 더 좋아해.' WHERE id = 101;
 INSERT INTO user_memory_inputs(user_id, utterance_id, source_hash)
 SELECT user_id, id, user_memory_source_hash(user_id, book_id, speaker, created_at, content)
