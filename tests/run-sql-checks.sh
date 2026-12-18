@@ -16,3 +16,6 @@ done
 docker exec "$sample_container" psql -X -U postgres -v ON_ERROR_STOP=1 \
   -f /samples/tests/migration-check.sql
 echo 'PASS: migration, atomic synchronization, repeatable backfill, invalid dimensions'
+docker exec "$sample_container" psql -X -U postgres -v ON_ERROR_STOP=1 \
+  -f /samples/tests/memory-worker-check.sql
+echo 'PASS: source hash, timezone equivalence, duplicate registration, changed source'

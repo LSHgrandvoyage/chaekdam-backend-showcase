@@ -70,5 +70,77 @@
     "kind": "original SQL statements with simplified comments",
     "sha256": "a94a6d410678196570626f10d559e5159f04bc9cb5a5694e073ec666e4b09fbf",
     "comment_style": "concise plain comments; executable logic preserved"
+  },
+  {
+    "file": "samples/memory-worker/UserMemoryRepository.excerpt.java",
+    "source_file": "services/user-service/src/main/java/com/chaekdam/userservice/conversation/memory/UserMemoryRepository.java",
+    "pr": 539,
+    "commit": "0552981bc7a394789d32d2179521ec61b7b14b22",
+    "kind": "source excerpt",
+    "sections": [
+      "registerUtterance",
+      "registerMissing",
+      "usersWithWork",
+      "pendingInputs",
+      "lockExistingState",
+      "markDone"
+    ],
+    "sha256": "1c5962588c8f40b72fa4929af17fc93015aa4f5b7beb07a3f66cb28e6cd812c7",
+    "comment_style": "concise plain comments; executable logic preserved"
+  },
+  {
+    "file": "samples/memory-worker/UserMemoryBatchService.excerpt.java",
+    "source_file": "services/user-service/src/main/java/com/chaekdam/userservice/conversation/memory/UserMemoryBatchService.java",
+    "pr": 539,
+    "commit": "0552981bc7a394789d32d2179521ec61b7b14b22",
+    "kind": "source excerpt",
+    "sections": [
+      "runRound",
+      "claim",
+      "fail"
+    ],
+    "sha256": "64bc3ae50668f232004c6d84f61e153645643a5116510337812242503a76b360",
+    "comment_style": "concise plain comments; executable logic preserved"
+  },
+  {
+    "file": "samples/memory-worker/UserMemoryCommitter.excerpt.java",
+    "source_file": "services/user-service/src/main/java/com/chaekdam/userservice/conversation/memory/UserMemoryCommitter.java",
+    "pr": 539,
+    "commit": "0552981bc7a394789d32d2179521ec61b7b14b22",
+    "kind": "source excerpt",
+    "sections": [
+      "commit",
+      "verifyCurrent"
+    ],
+    "sha256": "5cea35d19b0e372b49615711bbea55131eb2a40e330ee9e7b297bdd381fc430e",
+    "comment_style": "concise plain comments; executable logic preserved"
+  },
+  {
+    "file": "samples/memory-worker/UserMemoryWorkerStabilityIntegrationTest.excerpt.java",
+    "source_file": "services/user-service/src/test/java/com/chaekdam/userservice/conversation/memory/UserMemoryWorkerStabilityIntegrationTest.java",
+    "pr": 539,
+    "commit": "0552981bc7a394789d32d2179521ec61b7b14b22",
+    "kind": "source excerpt",
+    "sections": [
+      "blockedHeadUserDoesNotOccupyBoundedSlot",
+      "registrationFailureRecoveredByFreshDiscovery",
+      "abandonedClaimRecoveredByRestartedService",
+      "failureAfterWritesRollsBackWholeCommit"
+    ],
+    "sha256": "4bcc59db26e43ac596fb1cd57aebad8102bf96da66a4c620b6629be28fa62f17",
+    "comment_style": "concise plain comments; executable logic preserved"
+  },
+  {
+    "file": "samples/memory-worker/input-identity.sql",
+    "source_file": "services/user-service/src/main/resources/db/migration/V49__create_user_memories.sql",
+    "pr": 539,
+    "commit": "0552981bc7a394789d32d2179521ec61b7b14b22",
+    "kind": "original SQL statements excerpt",
+    "sections": [
+      "user_memory_source_hash",
+      "user_memory_inputs"
+    ],
+    "sha256": "4e701543bb1534dcf931c21ef80eb5d0e945847f4471b43bbb6179cadc5710d2",
+    "comment_style": "concise plain comments; executable logic preserved"
   }
 ]
